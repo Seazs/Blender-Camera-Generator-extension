@@ -1,5 +1,5 @@
 # Description
-Improved some functionality of Blender addon **Camera Generator** by *Tim Michels, Arne Petersen, Luca Palmieri, Reinhard Koch*
+Improved some functionality of Blender addon [**Camera Generator**](https://gitlab.com/ungetym/blender-camera-generator) by *Tim Michels, Arne Petersen, Luca Palmieri, Reinhard Koch*
 
 
 # Changes Made
