@@ -1,0 +1,22 @@
+[descriptive data]
+title	JP 1995-318801 Example 2 (Canon 250D (58mm))
+[constants]
+[variable distances]
+Focal Length	245.59
+Angle of View	undefined
+F-Number	undefined
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf(p)	undefined
+Bf	234.40
+[lens data]
+1	83.356	7.3	1.60311	56.10	60.7
+2	-311.730	2.9	1.63980	56.10	34.5
+3	200.239	Bf		56.10
+[figure]
+source	Data/JP1995-318801_Figure02.png
+originX	13.82
+originY	365.09
+ppmm	9.352
+[notes]

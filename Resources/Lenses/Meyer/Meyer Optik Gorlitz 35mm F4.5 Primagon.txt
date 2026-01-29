@@ -1,0 +1,29 @@
+[descriptive data]
+title	DE 1 749 770 U Example 1 (Meyer Optik Gorlitz 35mm F4.5 Primagon)
+[constants]
+Scaled	35	100
+[variable distances]
+Focal Length	35
+Angle of View	62
+F-Number	4.5
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf(p)	35.35
+Bf	34.87
+[lens data]
+1	53.200	3.150	1.48771	37.46	70.3
+2	26.775	25.200		33.95
+3	13.475	2.975	1.65883	12.44	51.0
+4	-172.550	3.325		12.44
+5	-15.750	0.700	1.62542	9.10	35.5
+6	13.650	1.685		7.67
+6AS	AS	0.94		7.679
+7	67.200	1.925	1.56905	9.10	63.0
+8	-12.600	Bf		9.10
+[figure]
+source	Data/DE01749770_Figure01P.png
+originX	108.87
+originY	346.89
+ppmm	17.063
+[notes]

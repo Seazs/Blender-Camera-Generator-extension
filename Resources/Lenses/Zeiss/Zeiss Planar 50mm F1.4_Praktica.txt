@@ -1,0 +1,33 @@
+[descriptive data]
+title	GB 2,066,504 Example 4 (Zeiss Planar 50mm F1.4 (Praktica))
+[constants]
+Scaled	50	1
+[variable distances]
+Focal Length	50
+Angle of View	46
+F-Number	1.4
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf	36.60
+[lens data]
+1	35.6900	6.3500	1.6810	45.00	54.7
+2	115.6650	0.1450		45.00	
+3	24.0250	4.8150	1.7007	34.90	46.7
+4	25.1500	1.0100		30.64	
+5	22.8750	2.5000	1.7462	29.00	27.9
+6	14.6050	8.8750		23.69
+6AS	AS	7.1000		23.097
+7	-15.4300	1.1550	1.7617	23.12	27.3
+8	-222.2500	6.9300	1.7762	32.40	49.4
+9	-25.7850	0.1450		32.40	
+10	-63.9250	4.3300	1.7762	32.40	49.4
+11	-26.9750	0.1450		32.40	
+12	118.3850	3.1750	1.7762	32.12	49.4
+13	-137.0000	Bf		32.12	
+[figure]	
+source	Data/GB2066504_Figure01P.png
+originX	139.57
+originY	528.15
+ppmm	13.049
+[notes]

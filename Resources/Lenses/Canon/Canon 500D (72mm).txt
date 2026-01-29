@@ -1,0 +1,22 @@
+[descriptive data]
+title	JP 1995-318802 Example 3 (Canon 500D (72mm))
+[constants]
+[variable distances]
+Focal Length	501.15
+Angle of View	undefined
+F-Number	undefined
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf(p)	undefined
+Bf	496.00
+[lens data]
+1	332.238	5.8	1.60311	71.09	60.7
+2	-227.790	3.7	1.63980	71.09	34.5
+3	-1861.866	Bf		71.09
+[figure]
+source	Data/JP1995-318802_Figure03.png
+originX	25.12
+originY	431.88
+ppmm	9.164
+[notes]

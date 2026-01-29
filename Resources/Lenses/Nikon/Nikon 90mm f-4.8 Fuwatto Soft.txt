@@ -1,0 +1,27 @@
+[descriptive data]
+title	US 5,796,530 Example 4 Soft-focus 2 (Nikon 90mm f/4.8 Fuwatto Soft)
+[constants]
+Scaled	43.2	36
+[variable distances]
+Focal Length	87.043
+Angle of View	28.2
+F-Number	4.82
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf	89.3880
+[lens data]
+3.5	AS	20.00004		18.060
+3	-225.10200	1.40004	1.90265	28.48	35.72
+2	110.21268	5.60004	1.59319	28.48	67.87
+1	-33.26136	Bf		28.48
+[figure]
+source	Data/US005796530_Figure21.png
+originX	784.92
+originY	531.89
+ppmm	17.473
+[notes]
+Bill: Hack
+3.7	Infinity	0	1.5	30
+3.6	Infinity	1e-3		30
+3.5	AS	20.00004		18.060

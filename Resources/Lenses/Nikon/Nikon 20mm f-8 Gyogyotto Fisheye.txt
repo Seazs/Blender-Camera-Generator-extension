@@ -1,0 +1,25 @@
+[descriptive data]
+title	US 5,949,588 Example 8 (Nikon 20mm f/8 Gyogyotto Fisheye)
+[constants]
+Scaled	19.69	100
+[variable distances]
+Focal Length	19.69
+Angle of View	164.0
+F-Number	8.25
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf	38.9606
+[lens data]
+1	Infinity	2.9591	1.62041	58.40	60.14
+2	20.0166	49.3560		36.13	
+3	21.6932	13.7733	1.80518	10.36	25.35
+4	9.7099	3.4523	1.67025	6.37	57.53
+5	-81.0153	0		4.76
+5AS	AS	Bf		4.736
+[figure]
+source	Data/US005949588_Figure15.png
+originX	63.50
+originY	355.99
+ppmm	9.655
+[notes]

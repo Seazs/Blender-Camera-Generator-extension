@@ -1,0 +1,31 @@
+[descriptive data]
+title	GB 850 117 Example 1 (Zeiss Pancolar 50mm F2)
+[constants]
+Scaled	50	100
+[variable distances]
+Focal Length	50
+Angle of View	undefined
+F-Number	2
+Image Height	43.2
+Magnification	0
+d0	Infinity
+Bf(p)	36.20
+Bf	36.86
+[lens data]
+1	28.95	4.60	1.66200	28.81	56.1
+2	87.45	0.10		28.81
+3	21.75	3.35	1.66200	24.61	56.1
+4	26.75	4.20	1.67246	24.61	32.3
+5	13.35	5.30		19.18
+5AS	AS	4.65		17.050
+6	-15.05	1.90	1.60156	17.52	35.2
+7	68.50	7.05	1.66200	21.34	56.1
+8	-21.40	0.30		21.34
+9	113.65	4.75	1.66200	24.21	56.1
+10	-48.00	Bf		24.21
+[figure]
+source	Data/GB0850117_Figure01P.png
+originX	109.81
+originY	344.53
+ppmm	9.339
+[notes]

@@ -1,0 +1,29 @@
+[descriptive data]
+title	US 2,799,207 Example 1 (Zeiss Planar 80mm f2.8 (Graflex XL))
+[constants]
+Scaled	80	1
+[variable distances]
+Focal Length	80
+Angle of View	56
+F-Number	2.8
+Image Height	89.6
+Magnification	0
+d0	Infinity
+Bf	58.8880
+[lens data]
+1	27.77752	6.0584	1.62041	37.81	60.3
+2	72.33048	0.1056		37.81
+3	24.75696	4.9888	1.75520	29.89	27.5
+4	17.27640	9.7968		24.38
+4AS	AS	9.7968		20.418
+5	-18.29944	1.0592	1.71736	19.93	29.5
+6	135.27120	7.5936	1.69067	30.36	54.9
+7	-25.66352	0.1056		30.36
+8	-227.08560	5.2960	1.75520	37.85	27.5
+9	-43.08392	Bf		37.85
+[figure]
+source	Data/US002799207_Figure01P.png
+originX	27.46
+originY	188.95
+ppmm	8.712
+[notes]

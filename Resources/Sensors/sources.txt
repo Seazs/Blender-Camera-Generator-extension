@@ -1,0 +1,2 @@
+Sensor sizes: https://en.wikipedia.org/wiki/Image_sensor_format
+Resolutions: https://en.wikipedia.org/wiki/List_of_sensors_used_in_digital_cameras

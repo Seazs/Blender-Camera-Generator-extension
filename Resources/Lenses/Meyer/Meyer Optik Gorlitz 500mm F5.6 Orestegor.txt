@@ -1,0 +1,29 @@
+[descriptive data]
+title	DE 1 980 417 U Example 1 (Meyer Optik Gorlitz 500mm F5.6 Orestegor)
+[constants]
+Scaled	500	100
+[variable distances]
+Focal Length	500
+Angle of View	10
+F-Number	5.6
+Image Height	86.4
+Magnification	0
+d0	Infinity
+Bf(p)	90
+Bf	90.92
+[lens data]
+1	195	18.5	1.509770	112.34	61.9
+2	-290	6.5		112.34
+3	-265	6.5	1.740000	104.69	28.2
+4	-1105	170.7		104.69
+4AS	AS	131.80		48.402
+5	110	8.0	1.616590	50.89	36.6
+6	Infinity	6.0		50.89
+7	-185	6.0	1.658440	50.89	50.8
+8	130	Bf		50.89
+[figure]
+source	Data/DE01980417_Figure01P.png
+originX	93.23
+originY	434.98
+ppmm	5.278
+[notes]

@@ -1,0 +1,26 @@
+[descriptive data]
+title	JP 1997-105860 Example 1 (Nikon 400mm f/8 Dodotto Tele)
+[constants]
+[variable distances]
+Focal Length	390.004
+Angle of View	10.1
+F-Number	8.13
+Total Length	297.090
+Image Height	70
+Magnification	0
+d0	Infinity
+Bf	174.5945
+[lens data]
+1	146.186	7.5	1.62280	49.38	57.03
+2	-103.020	3.0	1.75692	49.38	31.62
+3	-419.760	60.0		49.38
+4	AS	47.0		33.330
+5	191.786	3.0	1.62004	24.72	36.27
+6	-247.184	2.0	1.51680	24.72	64.10
+7	59.608	Bf		25.07
+[figure]
+source	Data/JP1997-105860_Figure01.png
+originX	157.93
+originY	326.21
+ppmm	6.247
+[notes]

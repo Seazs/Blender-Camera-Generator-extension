@@ -1,0 +1,37 @@
+[descriptive data]
+title	US 4,124,276 Example 3 (Konica Minolta 85mm F2.8 VariSoft)
+[constants]
+Scaled	85	100
+[variable distances]
+Focal Length	85	undefined	undefined
+Angle of View	28	undefined	undefined
+F-Number	2.8	undefined	undefined
+Image Height	43.2	43.2	43.2
+Total Length	undefined	undefined	undefined
+Magnification(p)	0	0	-0.11
+Magnification	0	0	-0.10832
+d0	Infinity	Infinity	849.11
+dA7	2.3460	2.3460	11.4325
+dB0	2.0740	6.9615	2.0740
+Bf(p)	56.865	undefined	undefined
+Bf	64.45	64.45	64.45
+[lens data]
+A1	40.55860	7.3440	1.74950	37.16	50.1
+A2	846.19030	7.9560		37.16	
+A3	-60.86595	2.7370	1.63980	28.88	34.7
+A4	30.57195	4.4540		24.69	
+A4AS	AS	1.8275		24.481
+A5	553.10860	2.1505	1.54072	31.16	46.8
+A6	30.35435	9.0865	1.72000	31.16	52.1
+A7	-46.08360	dA7		31.16	
+A8	-42.19995	4.9130	1.69680	31.61	55.5
+A9	-29.52135	dB0		31.61	
+B1	-26.82515	2.7370	1.57616	33.2	41.4
+B2	-41.43240	Bf		33.2	
+[figure]	
+source	Data/US004124276_Figure08P.png
+originX	109.98
+originY	500.49
+ppmm	20.941
+[notes]
+Bill: Additional SA and focus scenarios.

@@ -1,0 +1,29 @@
+[descriptive data]
+title	GB 870 189 Example 2 (Isco 135mm F2.8)
+[constants]
+Scaled	135	100
+[variable distances]
+Focal Length	135
+Angle of View	undefined
+F-Number	2.8
+Image Height	32.0
+Magnification	0
+d0	Infinity
+Bf(p)	56.97
+Bf	57.26
+[lens data]
+1	98.43	5.33	1.58913	54.49	61.2
+2	622.23	0.81		54.49	
+3	48.72	30.24	1.58900	49.76	48.6
+4	-128.53	0.20		49.76	
+5	-127.44	11.75	1.72825	49.76	28.3
+6	31.20	6.75		37.58	
+6AS	AS	19.37		25.234	
+7	77.41	5.81	1.67270	39.70	32.2
+8	Infinity	Bf		39.70	
+[figure]
+source	Data/GB0870189_Figure02P.png
+originX	12.44
+originY	55.66
+ppmm	1.932
+[notes]
