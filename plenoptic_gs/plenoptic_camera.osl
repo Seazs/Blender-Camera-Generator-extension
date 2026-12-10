@@ -1,0 +1,182 @@
+/* PlenoGS plenoptic camera (Cycles custom camera, Blender >= 5.0).
+ *
+ * Line-by-line port of plenoptic_gs/model.py (pixel_lens, lens_center, _trace), which is
+ * itself checked against the PlenoGS projection (gsplat plenoptic_proj): keep both in sync.
+ *
+ * mode 0 = ideal    : thin main lens + pinhole microlenses (exactly the PlenoGS model).
+ *                     One deterministic ray per sensor position; optional hard micro-image
+ *                     mask (disk of the gsplat gate) and optional main-lens aperture.
+ * mode 1 = realistic: thin main lens with finite aperture (f_number) + thin microlenses of
+ *                     1 or 3 types (type = (q - r) mod 3), microlens aperture sampled with
+ *                     camera_shader_random_sample(). Pixels are assigned to the lens whose
+ *                     micro-image (pitch-compensated grid) contains them (no cross-talk).
+ *
+ * Units: pixel quantities in px, lengths (pix, F, M, s, ox, oy, f_ml*) in mm.
+ * Camera frame of the model = COLMAP (x right, y down, z forward); Cycles camera space is
+ * x right, y UP, z forward, hence the y flips at the end. unit_scale = scene units per mm.
+ */
+
+int c_round(float x)
+{
+  /* C roundf: half away from zero */
+  return (x >= 0.0) ? (int)floor(x + 0.5) : -(int)floor(-x + 0.5);
+}
+
+void nearest_lens(float px, float py, float mla_cx, float mla_cy, float D, int orient,
+                  output int q, output int r)
+{
+  float size = D / sqrt(3.0);
+  float x = px - mla_cx;
+  float y = -py + mla_cy;
+  float q_frac, r_frac;
+  if (orient == 0) {
+    q_frac = (sqrt(3.0) / 3.0 * x - 1.0 / 3.0 * y) / size;
+    r_frac = (2.0 / 3.0 * y) / size;
+  }
+  else {
+    q_frac = (2.0 / 3.0 * x) / size;
+    r_frac = (-1.0 / 3.0 * x + sqrt(3.0) / 3.0 * y) / size;
+  }
+  float s_frac = -q_frac - r_frac;
+  q = c_round(q_frac);
+  r = c_round(r_frac);
+  int s_round = c_round(s_frac);
+  float q_diff = fabs(q - q_frac);
+  float r_diff = fabs(r - r_frac);
+  float s_diff = fabs(s_round - s_frac);
+  if (q_diff > r_diff && q_diff > s_diff) {
+    q = -r - s_round;
+  }
+  else if (r_diff > s_diff) {
+    r = -q - s_round;
+  }
+}
+
+void lens_center(int q, int r, float mla_cx, float mla_cy, float D, int orient,
+                 output float lx, output float ly)
+{
+  float size = D / sqrt(3.0);
+  float x, y;
+  if (orient == 0) {
+    x = size * sqrt(3.0) * (q + r / 2.0);
+    y = size * 1.5 * r;
+  }
+  else {
+    x = size * 1.5 * q;
+    y = size * sqrt(3.0) * (r + q / 2.0);
+  }
+  lx = x + mla_cx;
+  ly = -y + mla_cy;
+}
+
+shader plenoptic_camera(
+    int mode = 0,
+    int width = 3840,
+    int height = 2160,
+    float mla_center_x = 1912.17,
+    float mla_center_y = 1092.96,
+    float mla_diameter = 34.978,
+    float pix = 0.00224,
+    float F = 25.0,
+    float M = -0.0399,
+    float s = 0.3643,
+    float ox = 0.0,
+    float oy = 0.0,
+    int grid_orientation = 0,
+    int pitch = 1,
+    int mask = 1,
+    float f_number = 0.0,
+    int ml_types = 1,
+    float f_ml1 = 0.546,
+    float f_ml2 = 0.455,
+    float f_ml3 = 0.410,
+    float unit_scale = 0.001,
+    output point position = 0.0,
+    output vector direction = 0.0,
+    output color throughput = 1.0)
+{
+  point R = camera_shader_raster_position();
+  /* pixel coordinates, (0, 0) = top-left corner (raster y points up) */
+  float pu = R[0] * width;
+  float pv = (1.0 - R[1]) * height;
+
+  float a = (F + M + s) / (F + M); /* pitch factor */
+  float o_x = ox / pix + width / 2.0;
+  float o_y = oy / pix + height / 2.0;
+
+  /* ---- lens whose micro-image contains the pixel (model.pixel_lens) ---- */
+  int use_pitch = (mode == 1) ? 1 : pitch;
+  int q, r;
+  float lx, ly, gx, gy, gr;
+  if (use_pitch) {
+    nearest_lens((pu - o_x) / a + o_x, (pv - o_y) / a + o_y,
+                 mla_center_x, mla_center_y, mla_diameter, grid_orientation, q, r);
+    lens_center(q, r, mla_center_x, mla_center_y, mla_diameter, grid_orientation, lx, ly);
+    gx = (lx - o_x) * a + o_x;
+    gy = (ly - o_y) * a + o_y;
+    gr = mla_diameter * a / 2.0;
+  }
+  else {
+    nearest_lens(pu, pv, mla_center_x, mla_center_y, mla_diameter, grid_orientation, q, r);
+    lens_center(q, r, mla_center_x, mla_center_y, mla_diameter, grid_orientation, lx, ly);
+    gx = lx;
+    gy = ly;
+    gr = mla_diameter / 2.0;
+  }
+
+  if (mode == 0 && mask && ((pu - gx) * (pu - gx) + (pv - gy) * (pv - gy) > gr * gr)) {
+    throughput = color(0.0);
+    return;
+  }
+
+  /* ---- trace (model._trace), camera frame of the model ---- */
+  float W2 = width / 2.0;
+  float H2 = height / 2.0;
+  float Sx = ox - (pu - W2) * pix; /* sensor point */
+  float Sy = oy - (pv - H2) * pix;
+  float Cx = ox - (lx - W2) * pix; /* microlens centre */
+  float Cy = oy - (ly - H2) * pix;
+  float mX, mY, tx, ty;
+  if (mode == 0) {
+    mX = Cx;
+    mY = Cy;
+    tx = (Cx - Sx) / s;
+    ty = (Cy - Sy) / s;
+  }
+  else {
+    vector rnd = camera_shader_random_sample();
+    float rad = mla_diameter / 2.0 * sqrt(rnd[0]);
+    float phi = M_2PI * rnd[1];
+    float mx = lx + rad * cos(phi);
+    float my = ly + rad * sin(phi);
+    mX = ox - (mx - W2) * pix;
+    mY = oy - (my - H2) * pix;
+    float f = f_ml1;
+    if (ml_types > 1) {
+      int t = (q - r) % 3;
+      if (t < 0)
+        t += 3;
+      if (t == 1)
+        f = f_ml2;
+      else if (t == 2)
+        f = f_ml3;
+    }
+    tx = (mX - Sx) / s - (mX - Cx) / f;
+    ty = (mY - Sy) / s - (mY - Cy) / f;
+  }
+
+  float Lx = mX + tx * (F + M);
+  float Ly = mY + ty * (F + M);
+  if (f_number > 0.0) {
+    float ap = F / (2.0 * f_number);
+    if (Lx * Lx + Ly * Ly > ap * ap) {
+      throughput = color(0.0);
+      return;
+    }
+  }
+  float dx = tx - Lx / F;
+  float dy = ty - Ly / F;
+
+  position = point(Lx, -Ly, 0.0) * unit_scale;
+  direction = normalize(vector(dx, -dy, 1.0));
+}
